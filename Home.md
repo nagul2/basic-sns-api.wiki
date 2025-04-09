@@ -5,7 +5,6 @@
 ![newsfeed (2)](https://github.com/user-attachments/assets/89f408c2-9705-456e-9a56-ee51abe9396e)
 
 ```
-// TODO: 자동 생성 integer어ㅘ username 중 어떤 걸 기본키로 할지 정해야 함
 // 회원
 Table users {
   id bigint [primary key]
