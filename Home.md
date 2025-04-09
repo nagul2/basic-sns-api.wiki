@@ -2,7 +2,7 @@
 
 - https://dbdiagram.io/d/newsfeed-67f346f84f7afba1848f77a0
 
-![newsfeed (2)](https://github.com/user-attachments/assets/89f408c2-9705-456e-9a56-ee51abe9396e)
+![newsfeed (3)](https://github.com/user-attachments/assets/1f678a9e-624f-44e3-9da1-57bb2cb66dbf)
 
 ```
 // 회원
