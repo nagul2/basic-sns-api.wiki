@@ -1,8 +1,11 @@
 # ERD
 
-https://dbdiagram.io/d/newsfeed-67f346f84f7afba1848f77a0
+- https://dbdiagram.io/d/newsfeed-67f346f84f7afba1848f77a0
+
+![newsfeed (2)](https://github.com/user-attachments/assets/89f408c2-9705-456e-9a56-ee51abe9396e)
 
 ```
+// TODO: 자동 생성 integer어ㅘ username 중 어떤 걸 기본키로 할지 정해야 함
 // 회원
 Table users {
   id bigint [primary key]
@@ -67,22 +70,15 @@ Table follows {
   created_at timestamp [default: `now()`]
 }
 
-Table post_likes {
+Table likes {
   id bigint [primary key]
-  post_id integer
-  user_id integer
+  created_by integer
+
+  like_type enum [note: "LikeType enum을 통해 해당 좋아요가 게시글인지 댓글인지를 구분"]
+  like_type_id bigint [note: "게시물 또는 댓글의 ID 저장"]
 
   created_at timestamp [default: `now()`]
 }
-
-Table comment_likes {
-  id bigint [primary key]
-  comment_id integer
-  user_id integer
-
-  created_at timestamp [default: `now()`]
-}
-
 
 // 게시물 - 회원
 Ref: posts.created_by > users.id
@@ -101,11 +97,9 @@ Ref: friends.to_user_id > users.id
 Ref: follows.follower_id > users.id
 Ref: follows.following_id > users.id
 
-// 게시물 좋아요 - 게시물, 회원
-Ref: post_likes.post_id > posts.id
-Ref: post_likes.user_id > users.id
-
-// 댓글 좋아요 - 댓글, 회원
-Ref: comment_likes.comment_id > comments.id
-Ref: comment_likes.user_id > users.id
+// 좋아요 - 회원, 게시물, 댓글
+Ref: likes.created_
+by > users.id
+Ref: likes.like_type_id > posts.id
+Ref: likes.like_type_id > comments.id
 ```
