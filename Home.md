@@ -51,10 +51,10 @@ Table comments {
 // 친구 관계
 Table friends {
   id bigint [primary key]
-  from_user_id integer    // 친구 요청을 받은 사람
-  to_user_id ingeger      // 친구 요청을 보낸 사람
+  from_user_id integer [note: "친구 요청을 보낸 회원"]
+  to_user_id ingeger [note: "친구 요청을 받는 회원"]
 
-  status enum // 친구 요청 받았는지 여부
+  status enum [note: "친구 등록 수락, 대기 중 등"]
 
   created_at timestamp [default: `now()`]
   modified_at timestamp [default: `now()`]
@@ -97,8 +97,7 @@ Ref: follows.follower_id > users.id
 Ref: follows.following_id > users.id
 
 // 좋아요 - 회원, 게시물, 댓글
-Ref: likes.created_
-by > users.id
+Ref: likes.created_by > users.id
 Ref: likes.like_type_id > posts.id
 Ref: likes.like_type_id > comments.id
 ```
