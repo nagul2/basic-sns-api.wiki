@@ -98,6 +98,4 @@ Ref: follows.following_id > users.id
 
 // 좋아요 - 회원, 게시물, 댓글
 Ref: likes.created_by > users.id
-Ref: likes.like_type_id > posts.id
-Ref: likes.like_type_id > comments.id
 ```
